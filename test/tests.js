@@ -2,7 +2,7 @@
 // Run with: node tests.js
 // Tests the pure logic in timerLogic.js (no DOM required).
 
-const TimerLogic = require("./timerLogic.js");
+const TimerLogic = require("../timerLogic.js");
 
 let passed = 0;
 let failed = 0;
