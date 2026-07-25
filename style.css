@@ -1,0 +1,311 @@
+/* style.css — Pomodoro Timer
+   Signature element: the progress ring is styled as a sliced tomato
+   cross-section — the wedge lines are the tomato's inner segments,
+   and the ring fills like the fruit ripening as a session progresses. */
+
+:root {
+  --bg: #f2f4ec;
+  --surface: #ffffff;
+  --ink: #2b2620;
+  --ink-soft: #6b6558;
+  --line: #dcded0;
+
+  --work-accent: #e2543f;
+  --work-accent-soft: #f6d9d2;
+  --short-break-accent: #5c8a4f;
+  --short-break-accent-soft: #dbe8d3;
+  --long-break-accent: #3f6e8a;
+  --long-break-accent-soft: #d2e2eb;
+
+  --ring-track: #e7e9dc;
+  --shadow: 0 12px 30px -14px rgba(43, 38, 32, 0.25);
+  --radius: 20px;
+}
+
+[data-theme="dark"] {
+  --bg: #1c1a16;
+  --surface: #262319;
+  --ink: #f2ede2;
+  --ink-soft: #b3aa98;
+  --line: #3a362c;
+
+  --work-accent: #ef6b56;
+  --work-accent-soft: #4a2c26;
+  --short-break-accent: #7bab6a;
+  --short-break-accent-soft: #2c3b26;
+  --long-break-accent: #6ea3c2;
+  --long-break-accent-soft: #223a45;
+
+  --ring-track: #3a362c;
+  --shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.6);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Iowan Old Style", "Georgia", serif;
+  transition: background 0.3s ease, color 0.3s ease;
+  padding: 24px;
+}
+
+.app {
+  width: 100%;
+  max-width: 420px;
+}
+
+.top-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.wordmark {
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+/* Theme toggle: a small pill switch, not a lone floating icon */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.theme-toggle button {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.75rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.theme-toggle button.active {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 36px 28px 28px;
+  text-align: center;
+  border: 1px solid var(--line);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.mode-label {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--mode-accent, var(--work-accent));
+  margin-bottom: 4px;
+  transition: color 0.3s ease;
+}
+
+.round-indicator {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  margin-bottom: 22px;
+}
+
+.ring-wrap {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  margin: 0 auto 26px;
+}
+
+.ring-wrap svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-track {
+  fill: none;
+  stroke: var(--ring-track);
+  stroke-width: 14;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: var(--mode-accent, var(--work-accent));
+  stroke-width: 14;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.3s linear, stroke 0.3s ease;
+}
+
+.ring-seed {
+  stroke: var(--ring-track);
+  stroke-width: 1.4;
+  opacity: 0.9;
+}
+
+.time-display {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Courier New", monospace;
+  font-size: 3.1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 22px;
+}
+
+.controls button {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 12px 22px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.controls button:hover {
+  transform: translateY(-1px);
+}
+
+.controls button:active {
+  transform: translateY(0);
+}
+
+.controls button.primary {
+  background: var(--mode-accent, var(--work-accent));
+  border-color: transparent;
+  color: #fff5f1;
+}
+
+[data-theme="dark"] .controls button.primary {
+  color: #1c1a16;
+}
+
+.settings-toggle {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.settings-panel {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  display: none;
+}
+
+.settings-panel.open {
+  display: block;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.85rem;
+}
+
+.settings-row label {
+  color: var(--ink-soft);
+}
+
+.settings-row input {
+  width: 64px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  text-align: center;
+}
+
+.settings-row input:invalid,
+.settings-row input.invalid {
+  border-color: var(--work-accent);
+}
+
+.settings-error {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.72rem;
+  color: var(--work-accent);
+  min-height: 1.2em;
+  margin-top: -4px;
+  margin-bottom: 10px;
+}
+
+/* Visual alert flash when a session ends */
+@keyframes flash {
+  0%, 100% { background: var(--bg); }
+  50% { background: var(--mode-accent-soft, var(--work-accent-soft)); }
+}
+
+body.flash {
+  animation: flash 0.5s ease-in-out 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-progress,
+  .controls button {
+    transition: none;
+  }
+  body.flash {
+    animation: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .ring-wrap {
+    width: 220px;
+    height: 220px;
+  }
+  .time-display {
+    font-size: 2.6rem;
+  }
+}
