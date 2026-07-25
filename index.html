@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pomodoro Timer</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="light">
+  <div class="app">
+    <div class="top-bar">
+      <span class="wordmark">🍅 Pomodoro</span>
+      <div class="theme-toggle" role="group" aria-label="Theme">
+        <button type="button" id="light-btn" class="active" aria-pressed="true">Light</button>
+        <button type="button" id="dark-btn" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+
+    <main class="card">
+      <div class="mode-label" id="mode-label">Focus</div>
+      <div class="round-indicator" id="round-indicator">Round 1</div>
+
+      <div class="ring-wrap">
+        <svg viewBox="0 0 260 260">
+          <circle class="ring-track" cx="130" cy="130" r="112"></circle>
+          <!-- Tomato "seed" lines: subtle wedge divisions across the ring,
+               echoing a sliced tomato's inner segments -->
+          <g class="ring-seed" id="ring-seed-lines"></g>
+          <circle
+            class="ring-progress"
+            id="ring-progress"
+            cx="130"
+            cy="130"
+            r="112"
+          ></circle>
+        </svg>
+        <div class="time-display" id="time-display">25:00</div>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="primary" id="start-pause-btn">Start</button>
+        <button type="button" id="reset-btn">Reset</button>
+        <button type="button" id="skip-btn">Skip</button>
+      </div>
+
+      <button type="button" class="settings-toggle" id="settings-toggle-btn">
+        Adjust durations
+      </button>
+
+      <div class="settings-panel" id="settings-panel">
+        <div class="settings-row">
+          <label for="work-input">Focus (minutes)</label>
+          <input type="number" id="work-input" min="1" max="180" value="25" />
+        </div>
+        <div class="settings-row">
+          <label for="short-break-input">Short break (minutes)</label>
+          <input type="number" id="short-break-input" min="1" max="180" value="5" />
+        </div>
+        <div class="settings-row">
+          <label for="long-break-input">Long break (minutes)</label>
+          <input type="number" id="long-break-input" min="1" max="180" value="15" />
+        </div>
+        <div class="settings-row">
+          <label for="rounds-input">Focus sessions before long break</label>
+          <input type="number" id="rounds-input" min="1" max="12" value="4" />
+        </div>
+        <div class="settings-error" id="settings-error"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="timerLogic.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
